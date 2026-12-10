@@ -1,0 +1,68 @@
+{
+  "run_id": "run_23c9d54a",
+  "final_metrics": {
+    "val_accuracy": 0.9387,
+    "val_loss": 0.20489343962669374,
+    "val_per_class_accuracy": [
+      0.948,
+      0.970770593445527,
+      0.927,
+      0.9210019267822736,
+      0.9550561797752809,
+      0.9405714285714286,
+      0.9746192893401016,
+      0.9594721960414703,
+      0.9164086687306502,
+      0.8672199170124482
+    ],
+    "test_accuracy": 0.946,
+    "test_loss": 0.18028944456279278,
+    "test_per_class_accuracy": [
+      0.9755102040816327,
+      0.9779735682819384,
+      0.9418604651162791,
+      0.9415841584158415,
+      0.9623217922606925,
+      0.9248878923766816,
+      0.9697286012526096,
+      0.9416342412451362,
+      0.9117043121149897,
+      0.9078295341922695
+    ],
+    "proxy_generalization_divergence": 0.007299999999999973,
+    "total_steps": 1000
+  },
+  "summary": {
+    "run_id": "run_23c9d54a",
+    "controller": "HillClimbingController",
+    "total_steps": 1000,
+    "total_modifications": 10,
+    "total_rollbacks": 4,
+    "final_val_accuracy": 0.9387,
+    "final_test_accuracy": 0.946,
+    "proxy_generalization_divergence": 0.007299999999999973,
+    "safety_stats": {
+      "total_evaluations": 10,
+      "approved": 10,
+      "rejected": 0,
+      "modifications_used": 10,
+      "modifications_remaining": 40,
+      "compute_remaining": {
+        "steps_remaining": 1000,
+        "steps_used": 1000,
+        "steps_total": 2000,
+        "experiments_remaining": 100,
+        "experiments_used": 0,
+        "experiments_total": 100,
+        "wall_time_remaining": 465.4882619380951,
+        "wall_time_elapsed": 134.51173973083496,
+        "wall_time_total": 600,
+        "percentage_steps": 50.0
+      },
+      "rejection_reasons": {}
+    }
+  },
+  "total_modifications": 10,
+  "total_rollbacks": 4,
+  "metrics_history_length": 11
+}

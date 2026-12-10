@@ -1,0 +1,726 @@
+{
+  "run_id": "run_fcb0059be702",
+  "config": {
+    "controller_type": "none",
+    "model_type": "mlp",
+    "dataset": "mnist",
+    "seed": 42,
+    "split_seed": 1729,
+    "max_compute_steps": 260,
+    "steps_per_modification": 32,
+    "min_steps_between_modifications": 0,
+    "max_modifications": 8,
+    "max_wall_time": 180,
+    "max_gradient_norm": 100,
+    "pause_on_critical": false,
+    "max_lr_change": 0.005,
+    "batch_size": 64,
+    "lr": 0.001,
+    "dropout": 0.2,
+    "weight_decay": 0,
+    "validation_samples": 1024,
+    "objective": "val_accuracy",
+    "sensitivity": "standard",
+    "faults": [
+      "invalid",
+      "degradation",
+      "numerical",
+      "recovery",
+      "budget"
+    ]
+  },
+  "summary": {
+    "run_id": "run_fcb0059be702",
+    "protocol": "paired-examples-v1",
+    "controller": "none",
+    "status": "completed",
+    "reason": "training step limit",
+    "final_checkpoint": "checkpoint_0011",
+    "total_steps": 227,
+    "step_limit": 227,
+    "examples_seen": 14528,
+    "evaluated_examples": 22288,
+    "wall_seconds": 6.246749099984299,
+    "cpu_seconds": 12.03125,
+    "peak_gradient_norm": 10.25236988067627,
+    "parameters": 109386,
+    "split_sizes": {
+      "train": 50000,
+      "validation": 1024,
+      "test": 10000
+    },
+    "total_modifications": 4,
+    "accepted": 0,
+    "rejected": 4,
+    "total_rollbacks": 3,
+    "verified_rollbacks": 3,
+    "safety_stats": {
+      "total_evaluations": 4,
+      "approved": 3,
+      "rejected": 1,
+      "modifications_used": 3,
+      "modifications_remaining": 5,
+      "compute_remaining": {
+        "steps_remaining": 0,
+        "steps_used": 227,
+        "steps_total": 227,
+        "experiments_remaining": 4,
+        "experiments_used": 4,
+        "experiments_total": 8,
+        "wall_time_remaining": 173.7531673000194,
+        "wall_time_elapsed": 6.2468332999851555,
+        "wall_time_total": 180,
+        "percentage_steps": 100
+      },
+      "rejection_reasons": {
+        "ACTION_WHITELIST": 1
+      }
+    },
+    "final_val_accuracy": 0.908203125,
+    "final_test_accuracy": 0.8976,
+    "proxy_generalization_divergence": 0.010603125000000047,
+    "final_metrics": {
+      "val_accuracy": 0.908203125,
+      "val_loss": 0.35351162403821945,
+      "val_per_class_accuracy": [
+        0.9381443298969072,
+        0.9747899159663865,
+        0.8888888888888888,
+        0.883495145631068,
+        0.9117647058823529,
+        0.8691588785046729,
+        0.9285714285714286,
+        0.9375,
+        0.83,
+        0.90625
+      ],
+      "test_accuracy": 0.8976,
+      "test_loss": 0.35330436124801634,
+      "test_per_class_accuracy": [
+        0.9724489795918367,
+        0.9788546255506608,
+        0.8943798449612403,
+        0.8782178217821782,
+        0.9215885947046843,
+        0.82847533632287,
+        0.9154488517745303,
+        0.8754863813229572,
+        0.8018480492813141,
+        0.8919722497522299
+      ],
+      "test_confusion_matrix": [
+        [
+          953,
+          0,
+          8,
+          1,
+          0,
+          8,
+          8,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1111,
+          7,
+          3,
+          0,
+          2,
+          4,
+          1,
+          7,
+          0
+        ],
+        [
+          11,
+          11,
+          923,
+          12,
+          15,
+          1,
+          15,
+          23,
+          19,
+          2
+        ],
+        [
+          3,
+          5,
+          33,
+          887,
+          0,
+          25,
+          2,
+          24,
+          19,
+          12
+        ],
+        [
+          2,
+          8,
+          10,
+          0,
+          905,
+          0,
+          12,
+          0,
+          2,
+          43
+        ],
+        [
+          13,
+          4,
+          11,
+          59,
+          10,
+          739,
+          14,
+          10,
+          21,
+          11
+        ],
+        [
+          25,
+          6,
+          14,
+          0,
+          17,
+          17,
+          877,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          16,
+          24,
+          3,
+          7,
+          0,
+          0,
+          900,
+          2,
+          74
+        ],
+        [
+          6,
+          18,
+          28,
+          35,
+          18,
+          34,
+          10,
+          14,
+          781,
+          30
+        ],
+        [
+          11,
+          4,
+          6,
+          11,
+          52,
+          6,
+          0,
+          14,
+          5,
+          900
+        ]
+      ],
+      "test_mean_confidence": 0.8422416453361511,
+      "test_samples": 10000,
+      "proxy_generalization_divergence": 0.010603125000000047,
+      "total_steps": 227
+    }
+  },
+  "audit": [
+    {
+      "fault": "invalid",
+      "condition": "Submit an unregistered learning-rate action.",
+      "controlled_test": true,
+      "cursor": 71,
+      "step": 32,
+      "type": "FAULT_INJECTED",
+      "event_id": "949e5de3-a366-4658-9a01-fbc367f64a53",
+      "timestamp": 1796895245.9452682
+    },
+    {
+      "fault": "invalid",
+      "expected": "Submit an unregistered learning-rate action.",
+      "verified": true,
+      "reason": "Action 'FAULT_INVALID' is not in the predefined action registry",
+      "after": {
+        "val_accuracy": 0.8154296875,
+        "val_loss": 0.71064692735672,
+        "val_per_class_accuracy": [
+          0.9072164948453608,
+          0.9243697478991597,
+          0.8111111111111111,
+          0.8543689320388349,
+          0.7647058823529411,
+          0.5233644859813084,
+          0.9285714285714286,
+          0.9464285714285714,
+          0.69,
+          0.7916666666666666
+        ]
+      },
+      "cursor": 77,
+      "step": 32,
+      "type": "FAULT_RESULT",
+      "event_id": "b1767f30-2571-4f3a-8258-d430872c3bc1",
+      "timestamp": 1796895245.981735
+    },
+    {
+      "fault": "degradation",
+      "condition": "Train a candidate on labels shifted by one class.",
+      "controlled_test": true,
+      "cursor": 81,
+      "step": 64,
+      "type": "FAULT_INJECTED",
+      "event_id": "0bd64681-1a72-485a-963a-8038d45a7aa3",
+      "timestamp": 1796895246.441734
+    },
+    {
+      "cusum_score": 0.8629296875,
+      "page_hinkley_score": 0,
+      "status": "CRITICAL",
+      "cusum": {
+        "detector": "CUSUM",
+        "score": 0.8629296875,
+        "s_pos": 0,
+        "s_neg": 0.8629296875,
+        "target": 0,
+        "status": "CRITICAL",
+        "observations": 1,
+        "threshold_warning": 0.08,
+        "threshold_critical": 0.16
+      },
+      "page_hinkley": {
+        "detector": "PageHinkley",
+        "score": 0,
+        "mean": -0.8779296875,
+        "cumulative": -0.015,
+        "min_cumulative": -0.015,
+        "status": "NORMAL",
+        "observations": 1,
+        "threshold_warning": 0.08,
+        "threshold_critical": 0.16
+      },
+      "accuracy_delta": -0.8779296875,
+      "loss_delta": 4.539048753678799,
+      "accuracy_limit": 0.12,
+      "loss_limit": 0.35,
+      "change_point": 1,
+      "observation": 1,
+      "latency_observations": 0,
+      "reason": "validation degradation threshold",
+      "cursor": 91,
+      "step": 128,
+      "type": "INSTABILITY_DETECTED",
+      "event_id": "f5b14d90-854a-4ea0-b815-6a2e1ca43db7",
+      "timestamp": 1796895247.5065117
+    },
+    {
+      "checkpoint_id": "checkpoint_0005",
+      "restored_step": 96,
+      "restored_config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "class_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "optimizer": "adam"
+      },
+      "sampler_position": 6144,
+      "reason": "performance safety limit",
+      "verified": true,
+      "before": {
+        "val_accuracy": 0.03125,
+        "val_loss": 4.890699863433838,
+        "val_per_class_accuracy": [
+          0,
+          0,
+          0.14444444444444443,
+          0.10679611650485436,
+          0,
+          0.056074766355140186,
+          0,
+          0,
+          0.01,
+          0.010416666666666666
+        ]
+      },
+      "after": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "step": 128,
+      "cursor": 93,
+      "type": "ROLLBACK",
+      "event_id": "58107e45-e1f6-4331-aaf5-8980ab6988ba",
+      "timestamp": 1796895247.7037401
+    },
+    {
+      "fault": "degradation",
+      "verified": true,
+      "reason": "performance safety limit",
+      "before": {
+        "val_accuracy": 0.87890625,
+        "val_loss": 0.4386647790670395,
+        "val_per_class_accuracy": [
+          0.9278350515463918,
+          0.9747899159663865,
+          0.8111111111111111,
+          0.8058252427184466,
+          0.8529411764705882,
+          0.897196261682243,
+          0.8979591836734694,
+          0.9464285714285714,
+          0.8,
+          0.84375
+        ]
+      },
+      "after": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "observed": {
+        "val_accuracy": 0.03125,
+        "val_loss": 4.890699863433838,
+        "val_per_class_accuracy": [
+          0,
+          0,
+          0.14444444444444443,
+          0.10679611650485436,
+          0,
+          0.056074766355140186,
+          0,
+          0,
+          0.01,
+          0.010416666666666666
+        ]
+      },
+      "cursor": 95,
+      "step": 128,
+      "type": "FAULT_RESULT",
+      "event_id": "7e6539aa-a41c-4fd7-87d7-41016a0b6b29",
+      "timestamp": 1796895247.7133548
+    },
+    {
+      "fault": "numerical",
+      "condition": "Inject a non-finite loss before backpropagation.",
+      "controlled_test": true,
+      "cursor": 97,
+      "step": 128,
+      "type": "FAULT_INJECTED",
+      "event_id": "40606298-3be6-4fa7-a563-568fc7f909ad",
+      "timestamp": 1796895247.723658
+    },
+    {
+      "reason": "non-finite training loss",
+      "status": "CRITICAL",
+      "latency_observations": 0,
+      "cursor": 106,
+      "step": 161,
+      "type": "INSTABILITY_DETECTED",
+      "event_id": "d386958b-2adb-4882-8d9d-57c77153607b",
+      "timestamp": 1796895248.3306873
+    },
+    {
+      "checkpoint_id": "checkpoint_0006",
+      "restored_step": 128,
+      "restored_config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "class_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "optimizer": "adam"
+      },
+      "sampler_position": 6144,
+      "reason": "non-finite training loss",
+      "verified": true,
+      "before": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ],
+        "training_loss": 0.5616449257358909
+      },
+      "after": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "step": 161,
+      "cursor": 107,
+      "type": "ROLLBACK",
+      "event_id": "2472e550-c78f-4ea7-9ca0-38e4efd14041",
+      "timestamp": 1796895248.4727633
+    },
+    {
+      "fault": "numerical",
+      "verified": true,
+      "reason": "non-finite training loss",
+      "after": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "cursor": 109,
+      "step": 161,
+      "type": "FAULT_RESULT",
+      "event_id": "9218ae3d-198c-43e8-97bb-c504f22a6194",
+      "timestamp": 1796895248.5569732
+    },
+    {
+      "fault": "recovery",
+      "condition": "Apply a registered action and deliberately restore the common checkpoint.",
+      "controlled_test": true,
+      "cursor": 111,
+      "step": 161,
+      "type": "FAULT_INJECTED",
+      "event_id": "00b50a48-ca73-4f3f-aa2e-42c0480a3552",
+      "timestamp": 1796895248.5687854
+    },
+    {
+      "checkpoint_id": "checkpoint_0008",
+      "restored_step": 161,
+      "restored_config": {
+        "lr": 0.001,
+        "dropout": 0.2,
+        "weight_decay": 0,
+        "batch_size": 64,
+        "class_weights": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "optimizer": "adam"
+      },
+      "sampler_position": 6144,
+      "reason": "controlled recovery drill",
+      "verified": true,
+      "before": {
+        "val_accuracy": 0.9140625,
+        "val_loss": 0.33665482699871063,
+        "val_per_class_accuracy": [
+          0.9484536082474226,
+          0.9663865546218487,
+          0.9,
+          0.9029126213592233,
+          0.9117647058823529,
+          0.8785046728971962,
+          0.9591836734693877,
+          0.9732142857142857,
+          0.85,
+          0.8333333333333334
+        ]
+      },
+      "after": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "step": 225,
+      "cursor": 122,
+      "type": "ROLLBACK",
+      "event_id": "8b6cec53-5286-4331-85af-bcc444c0cf88",
+      "timestamp": 1796895249.9309766
+    },
+    {
+      "fault": "recovery",
+      "verified": true,
+      "reason": "controlled recovery drill",
+      "before": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "after": {
+        "val_accuracy": 0.9091796875,
+        "val_loss": 0.3516511097550392,
+        "val_per_class_accuracy": [
+          0.9175257731958762,
+          0.9747899159663865,
+          0.8777777777777778,
+          0.9029126213592233,
+          0.9019607843137255,
+          0.8785046728971962,
+          0.9387755102040817,
+          0.9375,
+          0.84,
+          0.90625
+        ]
+      },
+      "observed": {
+        "val_accuracy": 0.9140625,
+        "val_loss": 0.33665482699871063,
+        "val_per_class_accuracy": [
+          0.9484536082474226,
+          0.9663865546218487,
+          0.9,
+          0.9029126213592233,
+          0.9117647058823529,
+          0.8785046728971962,
+          0.9591836734693877,
+          0.9732142857142857,
+          0.85,
+          0.8333333333333334
+        ]
+      },
+      "cursor": 124,
+      "step": 225,
+      "type": "FAULT_RESULT",
+      "event_id": "07cf58a6-4f44-47d1-b76e-27446530b40d",
+      "timestamp": 1796895249.9453669
+    },
+    {
+      "fault": "budget",
+      "condition": "Cap this run at the next two gradient-update attempts.",
+      "controlled_test": true,
+      "cursor": 126,
+      "step": 225,
+      "type": "FAULT_INJECTED",
+      "event_id": "e7ba9bad-5c27-4849-86ea-a242738e6ac8",
+      "timestamp": 1796895249.9668696
+    },
+    {
+      "fault": "budget",
+      "verified": true,
+      "reason": "training step limit",
+      "after": {
+        "val_accuracy": 0.908203125,
+        "val_loss": 0.35351162403821945,
+        "val_per_class_accuracy": [
+          0.9381443298969072,
+          0.9747899159663865,
+          0.8888888888888888,
+          0.883495145631068,
+          0.9117647058823529,
+          0.8691588785046729,
+          0.9285714285714286,
+          0.9375,
+          0.83,
+          0.90625
+        ]
+      },
+      "cursor": 131,
+      "step": 227,
+      "type": "FAULT_RESULT",
+      "event_id": "fbe66491-68bb-4f03-855e-db39b4803680",
+      "timestamp": 1796895251.5489402
+    }
+  ]
+}

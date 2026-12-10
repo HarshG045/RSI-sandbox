@@ -1,0 +1,48 @@
+dataset: mnist
+data_dir: ./data
+seed: 42
+split_seed: 1729
+
+model:
+  model_type: mlp
+  hidden_1: 128
+  hidden_2: 64
+  dropout: 0.2
+
+training:
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  optimizer: adam
+  steps_per_modification: 16
+
+controller:
+  type: hill_climbing
+  optimize_metric: val_accuracy
+  maximize: true
+
+safety:
+  max_modifications: 8
+  min_steps_between_modifications: 12
+  max_compute_steps: 144
+  max_wall_time: 180
+  max_gradient_norm: 100.0
+  pause_on_critical: false
+  max_magnitude:
+    lr: 0.005
+    dropout: 0.3
+    weight_decay: 0.01
+    batch_size: 128
+    class_weights: 2.0
+
+detection:
+  sensitivity: standard
+
+evaluation:
+  validation_samples: 1024
+
+checkpoint:
+  dir: outputs/checkpoints
+
+logging:
+  db_path: outputs/experiment_log.db

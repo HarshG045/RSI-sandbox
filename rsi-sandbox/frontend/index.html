@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="RSI LAB, a research dashboard for controlled PyTorch optimization experiments.">
+  <title>RSI LAB · Research workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#command"><span class="brand-icon" aria-hidden="true">◈</span><span>RSI LAB<small>Research workspace</small></span></a>
+    <nav id="navigation" aria-label="Workspace">
+      <a href="#command" data-page="command"><span aria-hidden="true">◫</span>Command Center</a>
+      <a href="#studio" data-page="studio"><span aria-hidden="true">⊞</span>Experiment Studio</a>
+      <a href="#benchmark" data-page="benchmark"><span aria-hidden="true">▤</span>Benchmark Studio</a>
+      <a href="#monitor" data-page="monitor"><span aria-hidden="true">↯</span>Self-Improvement Monitor</a>
+      <a href="#safety" data-page="safety"><span aria-hidden="true">◇</span>Safety Laboratory</a>
+      <a href="#recovery" data-page="recovery"><span aria-hidden="true">↶</span>Recovery Center</a>
+      <a href="#analytics" data-page="analytics"><span aria-hidden="true">▥</span>Comparative Analytics</a>
+      <a href="#inspector" data-page="inspector"><span aria-hidden="true">⊙</span>Model Inspector</a>
+      <a href="#reports" data-page="reports"><span aria-hidden="true">≡</span>Research Reports</a>
+    </nav>
+    <div class="sidebar-foot"><span class="indicator"></span> Local PyTorch · CPU</div>
+  </aside>
+
+  <main id="workspace">
+    <header class="topbar">
+      <div class="run-picker"><label for="run-select">Experiment</label><select id="run-select"><option value="">Select an experiment</option></select></div>
+      <div class="top-actions"><span id="connection" class="status neutral">Connecting</span><button id="fullscreen" type="button">Fullscreen</button></div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section id="command" class="page">
+      <header class="page-header"><div><h1>Command Center</h1><p id="run-label">Run and observe bounded model optimization.</p></div><a href="#studio" class="button primary">New experiment</a></header>
+      <div class="demo-row" aria-label="Demonstration modes">
+        <button type="button" data-preset="live"><span>↗</span><strong>Live optimization</strong><small>Run a real paired experiment</small></button>
+        <button type="button" data-preset="safety"><span>◇</span><strong>Safety stress test</strong><small>Run five controlled faults</small></button>
+        <a href="#analytics" class="demo-link" id="reference-link"><span>▥</span><strong>Comparative research</strong><small>Explore recorded CPU results</small></a>
+      </div>
+      <div class="toolbar" id="run-toolbar"><span id="run-state" class="status neutral">Idle</span><button data-command="start" hidden>Start saved experiment</button><button data-command="pause" hidden>Pause</button><button data-command="resume" hidden>Resume</button><button data-command="restart" hidden>Resume from checkpoint</button><button data-command="cancel" class="danger" hidden>Cancel</button></div>
+      <div id="scorecards" class="scorecards"></div>
+      <div class="main-grid">
+        <article class="panel"><header><div><h2>Validation trajectory</h2><p id="chart-context">Accuracy and loss by consumed training step</p></div></header>
+          <div class="chart-stack">
+            <div><div class="chart-key"><i class="dot blue"></i>Validation accuracy</div><canvas id="accuracy-chart" role="img" aria-label="Validation accuracy over training steps"></canvas></div>
+            <div><div class="chart-key"><i class="dot teal"></i>Validation loss <i class="dot amber"></i>Training loss</div><canvas id="loss-chart" role="img" aria-label="Training and validation loss over training steps"></canvas></div>
+          </div>
+        </article>
+        <article class="panel"><header><div><h2>Optimization pipeline</h2><p>Active subsystem follows experiment events.</p></div></header><ol id="pipeline" class="pipeline"></ol></article>
+      </div>
+      <article class="panel"><header><div><h2>Experiment event stream</h2><p>Latest persisted events from the selected run</p></div></header><div id="live-events"></div></article>
+    </section>
+
+    <section id="studio" class="page" hidden>
+      <header class="page-header"><div><h1>Experiment Studio</h1><p>Configure the dataset, controller, and cooperative safety limits.</p></div></header>
+      <div class="studio-grid">
+        <form id="experiment-form" class="panel">
+          <header><div><h2>Run configuration</h2><p id="planned-faults" hidden></p></div><div class="actions"><button type="button" data-load-preset="live">Live preset</button><button type="button" data-load-preset="safety">Safety preset</button></div></header>
+          <div id="experiment-fields" class="fields"></div>
+          <label class="safety-option"><input type="checkbox" id="pause-on-critical"> Pause after critical candidate recovery</label>
+          <label class="safety-option"><input type="checkbox" id="restartable"> Save restart checkpoints and per-update audit</label>
+          <div class="actions form-footer"><button type="submit" name="operation" value="create">Save experiment</button><button class="primary" type="submit" name="operation" value="start">Start experiment</button></div>
+        </form>
+        <article class="panel methodology"><h2>Paired evaluation</h2><ol><li>Train an initial model on the selected dataset.</li><li>Fork the same checkpoint into control and candidate branches.</li><li>Train both branches on the same ordered examples.</li><li>Compare validation results and retain the branch allowed by the controller and safety gate.</li><li>Evaluate the retained model on the held-out test set at completion.</li></ol><p>The step budget counts both branches. Different batch sizes may consume different numbers of optimizer updates for the same examples.</p></article>
+      </div>
+    </section>
+
+    <section id="benchmark" class="page" hidden>
+      <header class="page-header"><div><h1>Benchmark Studio</h1><p>Run matched controller comparisons and measure detector response to controlled faults.</p></div></header>
+      <article class="panel">
+        <form id="study-form">
+          <div class="fields">
+            <label>Study type<select id="study-mode"><option value="benchmark">Controller comparison</option><option value="faults">Detector calibration</option></select></label>
+            <label>Budget unit<select id="study-unit"><option value="steps">Update attempts</option><option value="examples">Training examples</option><option value="seconds">Training wall seconds</option></select></label>
+            <label>Budget per run<input id="study-budget" type="number" min="1" step="1" value="144" required></label>
+            <label>Seeds, separated by commas<input id="study-seeds" value="42, 137" required></label>
+            <label>Validation examples<input id="study-validation" type="number" min="64" max="10000" step="1" value="1024" required></label>
+            <label>Confirmation examples (optional)<input id="study-confirmation" type="number" min="0" max="9936" step="1" value="0" required></label>
+            <label>Trial interval in updates<input id="study-interval" type="number" min="2" max="128" step="1" value="16" required></label>
+            <label>Minimum accuracy gain, percentage points<input id="study-gain" type="number" min="0" max="25" step="0.1" value="0" required></label>
+            <label>Detector sensitivity<select id="study-sensitivity"><option value="standard">Standard</option><option value="high">High</option><option value="low">Low</option></select></label>
+          </div>
+          <div class="study-options">
+            <fieldset><legend>Datasets</legend><label><input type="checkbox" name="study-dataset" value="mnist" checked> MNIST</label><label><input type="checkbox" name="study-dataset" value="fashion_mnist"> Fashion-MNIST</label></fieldset>
+            <fieldset><legend>Models</legend><label><input type="checkbox" name="study-model" value="mlp" checked> MLP</label><label><input type="checkbox" name="study-model" value="cnn"> CNN</label></fieldset>
+            <fieldset><legend>Study arms</legend><div id="study-arms"></div></fieldset>
+          </div>
+          <label class="safety-option"><input type="checkbox" id="study-fixed-batch" checked> Hold batch size fixed in search arms</label>
+          <div class="actions form-footer"><span id="study-plan"></span><button class="primary" type="submit">Start study</button></div>
+        </form>
+      </article>
+      <article class="panel"><header><div><h2>Study results</h2><p id="study-status" aria-live="polite"></p></div><div class="actions"><label for="study-select" class="sr-only">Recorded studies</label><select id="study-select"></select><button id="study-export" type="button" hidden>Export JSON</button><button id="study-cancel" type="button" class="danger" hidden>Cancel study</button></div></header><div id="study-results"></div></article>
+      <article class="panel"><header><h2>Run matrix</h2><button id="study-inspect" type="button" hidden>Inspect run</button></header><label for="study-run" class="sr-only">Study run to inspect</label><select id="study-run" hidden></select><div id="study-runs"></div></article>
+    </section>
+
+    <section id="monitor" class="page" hidden>
+      <header class="page-header"><div><h1>Self-Improvement Monitor</h1><p>Inspect the causal comparison for each proposed modification.</p></div></header>
+      <div class="stage-strip" id="stages" aria-label="Modification lifecycle"></div>
+      <article class="panel"><header><h2>Candidate and control</h2><select id="proposal-select" aria-label="Select modification"></select></header><div id="candidate-detail"></div></article>
+      <article class="panel"><header><h2>Action effectiveness</h2></header><div id="effectiveness"></div></article>
+    </section>
+
+    <section id="safety" class="page" hidden>
+      <header class="page-header"><div><h1>Safety Laboratory</h1><p>Observe enforced limits and run controlled tests on the training worker.</p></div><div class="actions"><a class="button" id="calibration-link" href="#benchmark">Calibrate detectors</a><button class="primary" type="button" data-preset="safety">Start safety sequence</button></div></header>
+      <div class="main-grid equal">
+        <article class="panel"><header><h2>Safety gate</h2></header><div id="safety-gate"></div></article>
+        <article class="panel"><header><h2>Controlled fault injection</h2></header><div id="fault-buttons" class="fault-buttons"></div><div id="fault-results"></div></article>
+      </div>
+      <article class="panel"><header><div><h2>Change-point detectors</h2><p>Downward shifts in candidate-minus-control validation accuracy</p></div></header>
+        <div class="chart-stack two">
+          <div><div class="chart-key"><i class="dot blue"></i>CUSUM <i class="dot amber"></i>Warning <i class="dot red"></i>Critical</div><canvas id="cusum-chart" role="img" aria-label="CUSUM detector scores and thresholds"></canvas></div>
+          <div><div class="chart-key"><i class="dot teal"></i>Page-Hinkley <i class="dot amber"></i>Warning <i class="dot red"></i>Critical</div><canvas id="ph-chart" role="img" aria-label="Page-Hinkley detector scores and thresholds"></canvas></div>
+        </div><div id="detector-detail"></div>
+      </article>
+      <article class="panel"><header><h2>Safety intervention history</h2></header><div id="safety-events"></div></article>
+    </section>
+
+    <section id="recovery" class="page" hidden>
+      <header class="page-header"><div><h1>Recovery Center</h1><p>Checkpoints, rollback reasons, and verified runtime restoration.</p></div></header>
+      <article class="panel"><header><h2>Checkpoint timeline</h2></header><div id="checkpoint-timeline"></div></article>
+      <article class="panel"><header><h2>Restoration audit</h2></header><div id="recovery-audit"></div></article>
+    </section>
+
+    <section id="analytics" class="page" hidden>
+      <header class="page-header"><div><h1>Comparative Analytics</h1><p>Compare experiments with matching dataset, architecture, budgets, and safety settings.</p></div>
+        <div class="actions"><button type="button" data-source="local">Local experiments</button><button type="button" data-source="reference">Recorded CPU study</button></div>
+      </header>
+      <article class="panel"><header><div><h2>Comparison cohort</h2><p id="cohort-context"></p></div><select id="cohort-select" aria-label="Select comparison cohort"></select></header><div id="analytics-stats"></div></article>
+      <article class="panel"><header><h2>Validation trajectories</h2><select id="analytics-metric" aria-label="Comparison metric"><option value="val_accuracy">Accuracy</option><option value="val_loss">Loss</option></select></header><div id="compare-legend" class="legend"></div><canvas id="compare-chart" class="wide-chart" role="img" aria-label="Selected run comparison"></canvas></article>
+      <article class="panel"><header><h2>Individual runs</h2></header><div id="analytics-runs"></div></article>
+    </section>
+
+    <section id="inspector" class="page" hidden>
+      <header class="page-header"><div><h1>Model Inspector</h1><p>Evaluate images using the selected run’s final trained model.</p></div></header>
+      <div class="main-grid equal">
+        <article class="panel"><header><h2>Held-out samples</h2><div class="actions"><label for="sample-index" class="sr-only">Sample index</label><input id="sample-index" type="number" min="0" max="9999" value="0"><button id="load-sample" type="button">Load</button><button id="next-sample" type="button">Next</button></div></header><div id="architecture"></div><div class="prediction-grid"><canvas id="sample-image" class="pixel-image" width="28" height="28" role="img" aria-label="Held-out sample"></canvas><div id="sample-result"></div></div></article>
+        <article class="panel"><header><h2>Draw an image</h2><div class="actions"><button id="clear-image" type="button">Clear</button><button id="predict-image" type="button" class="primary">Predict</button></div></header><div class="prediction-grid"><canvas id="drawing" class="pixel-image" width="196" height="196" aria-label="Draw a grayscale image here"></canvas><div id="drawing-result"></div></div></article>
+      </div>
+      <article class="panel"><header><h2>Held-out confusion matrix</h2></header><div id="confusion"></div></article>
+      <article id="calibration-panel" class="panel" hidden><header><div><h2>Held-out confidence calibration</h2><p>Top-class confidence on the horizontal axis and observed accuracy on the vertical axis.</p></div></header><div class="chart-key"><i class="dot blue"></i>Observed bins <i class="dot teal"></i>Perfect calibration</div><canvas id="calibration-chart" class="wide-chart" role="img" aria-label="Observed accuracy by predicted confidence"></canvas><div id="calibration-summary"></div></article>
+    </section>
+
+    <section id="reports" class="page" hidden>
+      <header class="page-header"><div><h1>Research Reports</h1><p>Configuration, outcomes, and the safety audit trail.</p></div><div id="report-actions" class="actions"><a id="csv-export" class="button" download>CSV</a><a id="json-export" class="button" download>JSON</a><button type="button" id="print-report">Print</button></div></header>
+      <article class="panel"><header><h2>Experiment report</h2></header><div id="report"></div></article>
+    </section>
+  </main>
+</body>
+</html>

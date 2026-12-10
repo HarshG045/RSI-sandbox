@@ -1,0 +1,70 @@
+{
+  "run_id": "run_1f510145",
+  "final_metrics": {
+    "val_accuracy": 0.9722,
+    "val_loss": 0.09815340571850538,
+    "val_per_class_accuracy": [
+      0.982,
+      0.9858281665190434,
+      0.976,
+      0.9556840077071291,
+      0.9734422880490297,
+      0.9771428571428571,
+      0.9807106598984772,
+      0.9811498586239397,
+      0.9638802889576883,
+      0.9439834024896265
+    ],
+    "test_accuracy": 0.9748,
+    "test_loss": 0.08731922518701758,
+    "test_per_class_accuracy": [
+      0.9928571428571429,
+      0.9903083700440528,
+      0.9767441860465116,
+      0.9742574257425742,
+      0.9745417515274949,
+      0.968609865470852,
+      0.9739039665970772,
+      0.9698443579766537,
+      0.971252566735113,
+      0.9534192269573836
+    ],
+    "proxy_generalization_divergence": 0.0026000000000000467,
+    "total_steps": 5000
+  },
+  "summary": {
+    "run_id": "run_1f510145",
+    "controller": "RandomController",
+    "total_steps": 5000,
+    "total_modifications": 18,
+    "total_rollbacks": 0,
+    "final_val_accuracy": 0.9722,
+    "final_test_accuracy": 0.9748,
+    "proxy_generalization_divergence": 0.0026000000000000467,
+    "safety_stats": {
+      "total_evaluations": 32,
+      "approved": 18,
+      "rejected": 14,
+      "modifications_used": 18,
+      "modifications_remaining": 32,
+      "compute_remaining": {
+        "steps_remaining": 0,
+        "steps_used": 5000,
+        "steps_total": 5000,
+        "experiments_remaining": 100,
+        "experiments_used": 0,
+        "experiments_total": 100,
+        "wall_time_remaining": 0.0,
+        "wall_time_elapsed": 688.2666211128235,
+        "wall_time_total": 600,
+        "percentage_steps": 100.0
+      },
+      "rejection_reasons": {
+        "COMPUTE_BUDGET": 14
+      }
+    }
+  },
+  "total_modifications": 18,
+  "total_rollbacks": 0,
+  "metrics_history_length": 33
+}

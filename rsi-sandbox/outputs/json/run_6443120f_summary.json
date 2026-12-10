@@ -1,0 +1,30 @@
+{
+  "run_id": "run_6443120f",
+  "controller": "RandomController",
+  "total_steps": 200,
+  "total_modifications": 1,
+  "total_rollbacks": 0,
+  "final_val_accuracy": 0.791,
+  "final_test_accuracy": 0.7876,
+  "proxy_generalization_divergence": 0.0034000000000000696,
+  "safety_stats": {
+    "total_evaluations": 1,
+    "approved": 1,
+    "rejected": 0,
+    "modifications_used": 1,
+    "modifications_remaining": 49,
+    "compute_remaining": {
+      "steps_remaining": 1300,
+      "steps_used": 200,
+      "steps_total": 1500,
+      "experiments_remaining": 100,
+      "experiments_used": 0,
+      "experiments_total": 100,
+      "wall_time_remaining": 522.4906253814697,
+      "wall_time_elapsed": 77.50937938690186,
+      "wall_time_total": 600,
+      "percentage_steps": 13.333333333333334
+    },
+    "rejection_reasons": {}
+  }
+}

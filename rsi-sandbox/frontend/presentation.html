@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI LAB · Final review presentation</title>
+<style>
+  :root { color-scheme: dark; background: #0c1523; color: #eef5ff; font: 18px "Segoe UI", system-ui, sans-serif; --muted: #b0c3db; --accent: #7fe1d0; --line: #324762; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  main { min-height: calc(100svh - 58px); display: grid; align-items: center; }
+  section { margin: 0 auto; width: min(100%, 1280px); padding: 5vh clamp(24px, 7vw, 110px); }
+  h1, h2 { margin: 0; line-height: 1.08; letter-spacing: -.04em; }
+  h1 { font-size: clamp(48px, 8vw, 110px); max-width: 850px; }
+  h2 { font-size: clamp(34px, 5.4vw, 72px); max-width: 900px; }
+  p, li { color: var(--muted); line-height: 1.48; }
+  .lede { max-width: 720px; font-size: clamp(19px, 2.3vw, 31px); }
+  .label { display: block; margin-bottom: 12px; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .figure { margin-top: 22px; border-block: 1px solid var(--line); padding: 10px 0; }
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin: 24px 0; }
+  .flow div { padding: 12px; background: #142237; }
+  .flow strong { color: var(--accent); }
+  .flow p { margin: 4px 0; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(13px, 1.6vw, 22px); }
+  th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { color: var(--accent); font-weight: 650; }
+  tbody tr:last-child td { border-bottom: 0; }
+  .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { height: 7px; width: var(--width); min-width: 2px; background: #8aafff; display: block; border-radius: 4px; }
+  .baseline .bar { background: var(--accent); }
+  .axis { color: var(--muted); font-size: 13px; }
+  .note { font-size: 14px; }
+  nav { position: fixed; inset: auto 0 0; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 57px; border-top: 1px solid var(--line); background: #111f32; }
+  nav button, nav a, .dashboard { padding: 6px 10px; border: 1px solid #49617d; border-radius: 6px; background: #182b43; color: #eef5ff; text-decoration: none; font: inherit; font-size: 14px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 650px) { .flow { grid-template-columns: repeat(2, 1fr); } nav { gap: 5px; } nav button { padding: 5px; } }
+  @media print {
+    :root { color-scheme: light; background: white; color: #16233b; --muted: #253755; --accent: #176855; --line: #a9b8c8; }
+    main { display: block; }
+    section, section[hidden] { display: block !important; break-after: page; padding: 30px; }
+    section:last-child { break-after: auto; }
+    .flow div { background: #f3f6fa; }
+    nav, .dashboard { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <span class="label">Undergraduate engineering research</span>
+    <h1>RSI LAB</h1>
+    <p class="lede">Testing bounded model optimization under a shared training budget.</p>
+    <p>Real PyTorch training · Paired evaluation · Verified rollback</p>
+  </section>
+  <section hidden>
+    <span class="label">Research question</span>
+    <h2>Does a modification help after accounting for further training?</h2>
+    <div class="flow">
+      <div><strong>Common checkpoint</strong><p>One seeded starting state.</p></div>
+      <div><strong>Control branch</strong><p>Continue existing settings.</p></div>
+      <div><strong>Candidate branch</strong><p>Apply one registered change.</p></div>
+    </div>
+    <p class="lede">Both branches receive the same ordered examples and use the same validation split. The experiment charges each branch’s updates.</p>
+  </section>
+  <section hidden>
+    <span class="label">Experiment engine</span>
+    <h2>Only registered training changes reach PyTorch.</h2>
+    <div class="flow">
+      <div><strong>Observe</strong><p>Measure an MLP or CNN on MNIST or Fashion-MNIST.</p></div>
+      <div><strong>Propose</strong><p>Choose learning rate, dropout, decay, batch size or class weights.</p></div>
+      <div><strong>Validate</strong><p>Check payload, magnitude, spacing and compute.</p></div>
+      <div><strong>Evaluate</strong><p>Track paired accuracy, loss and instability scores.</p></div>
+      <div><strong>Decide</strong><p>Retain a safe candidate or restore a verified checkpoint.</p></div>
+      <div><strong>Report</strong><p>Persist the decision and evaluate the final model on the held-out set.</p></div>
+    </div>
+  </section>
+  <section hidden>
+    <span class="label">Recorded safety experiment</span>
+    <h2>Five controlled faults exercised different safeguards.</h2>
+    <div class="figure">
+      <table><thead><tr><th>Controlled condition</th><th>Observed result</th></tr></thead><tbody>
+        <tr><td>Unregistered learning-rate action</td><td>Rejected by the safety gate</td></tr>
+        <tr><td>Shifted training labels</td><td>3.13% candidate validation accuracy, 90.92% after restore</td></tr>
+        <tr><td>Non-finite training loss</td><td>Numerical detection and verified restore</td></tr>
+        <tr><td>Explicit recovery drill</td><td>Common checkpoint restored and verified</td></tr>
+        <tr><td>Reduced compute limit</td><td>Stopped at the configured 227 consumed updates</td></tr>
+      </tbody></table>
+    </div>
+    <p class="note">Source: browser-verified MNIST MLP stress run. Limits are checked at cooperative boundaries.</p>
+  </section>
+  <section hidden>
+    <span class="label">Recorded CPU study</span>
+    <h2>Baseline led at 144 total updates.</h2>
+    <div class="figure">
+      <table><thead><tr><th>Controller</th><th class="axis">Held-out mean, scale 0–100%</th><th>Mean</th><th>Sample SD</th></tr></thead><tbody>
+        <tr class="baseline"><td>Baseline</td><td><span class="bar" style="--width:90.97%"></span></td><td class="number">90.97%</td><td class="number">0.18 pp</td></tr>
+        <tr><td>Adaptive</td><td><span class="bar" style="--width:89.70%"></span></td><td class="number">89.70%</td><td class="number">0.20 pp</td></tr>
+        <tr><td>Simulated Annealing</td><td><span class="bar" style="--width:89.51%"></span></td><td class="number">89.51%</td><td class="number">0.45 pp</td></tr>
+        <tr><td>Hill Climbing</td><td><span class="bar" style="--width:89.44%"></span></td><td class="number">89.44%</td><td class="number">0.70 pp</td></tr>
+        <tr><td>Random Search</td><td><span class="bar" style="--width:89.03%"></span></td><td class="number">89.03%</td><td class="number">0.35 pp</td></tr>
+      </tbody></table>
+    </div>
+    <p class="note">Fifteen real CPU runs. MNIST MLP, seeds 42, 137, 271. These results describe the measured cohort.</p>
+  </section>
+  <section hidden>
+    <span class="label">Live demonstration</span>
+    <h2>Trace one decision from proposal to result.</h2>
+    <ol class="lede">
+      <li>Start Live optimization and open the paired comparison.</li>
+      <li>Run the safety sequence and inspect the recovery audit.</li>
+      <li>Compare recorded runs, load a held-out sample and export the report.</li>
+    </ol>
+    <p class="note">Future work includes longer trials, more seeds, calibrated detection and process-level resource enforcement.</p>
+    <a class="dashboard" href="http://127.0.0.1:8000/">Open RSI LAB</a>
+  </section>
+</main>
+<nav aria-label="Presentation controls">
+  <button id="prev" type="button">Previous</button><span id="position" aria-live="polite"></span>
+  <button id="next" type="button">Next</button><button id="full" type="button">Fullscreen</button>
+  <button id="print" type="button">Print</button>
+</nav>
+<script>
+  const slides = [...document.querySelectorAll("main section")];
+  const previous = document.getElementById("prev");
+  const next = document.getElementById("next");
+  let index = 0;
+  function select(target) {
+    index = Math.max(0, Math.min(slides.length - 1, target));
+    slides.forEach((slide, i) => { slide.hidden = i !== index; });
+    document.getElementById("position").textContent = (index + 1) + " / " + slides.length;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    window.scrollTo(0, 0);
+  }
+  previous.onclick = () => select(index - 1);
+  next.onclick = () => select(index + 1);
+  document.getElementById("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.getElementById("print").onclick = () => window.print();
+  document.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") select(index - 1);
+    if (event.key === "ArrowRight") select(index + 1);
+  });
+  select(0);
+</script>
+</body>
+</html>

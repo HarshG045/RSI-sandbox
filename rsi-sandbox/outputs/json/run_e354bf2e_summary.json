@@ -1,0 +1,30 @@
+{
+  "run_id": "run_e354bf2e",
+  "controller": "HillClimbingController",
+  "total_steps": 0,
+  "total_modifications": 0,
+  "total_rollbacks": 0,
+  "final_val_accuracy": 0.091,
+  "final_test_accuracy": 0.0887,
+  "proxy_generalization_divergence": 0.0022999999999999965,
+  "safety_stats": {
+    "total_evaluations": 0,
+    "approved": 0,
+    "rejected": 0,
+    "modifications_used": 0,
+    "modifications_remaining": 50,
+    "compute_remaining": {
+      "steps_remaining": 2000,
+      "steps_used": 0,
+      "steps_total": 2000,
+      "experiments_remaining": 100,
+      "experiments_used": 0,
+      "experiments_total": 100,
+      "wall_time_remaining": 537.4959421157837,
+      "wall_time_elapsed": 62.504061222076416,
+      "wall_time_total": 600,
+      "percentage_steps": 0.0
+    },
+    "rejection_reasons": {}
+  }
+}

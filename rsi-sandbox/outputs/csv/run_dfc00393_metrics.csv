@@ -1,0 +1,3 @@
+accuracy,cusum_score,loss,page_hinkley_score,proxy_generalization_divergence,stability_status,step,test_accuracy,test_loss,val_accuracy,val_loss
+,,,,0.0022999999999999965,,0,0.0887,2.3286155487060545,0.091,2.327155146026611
+0.6409375,0.0,1.0658897256851196,0.0,0.007200000000000095,NORMAL,50,0.8595,0.4329378102302551,0.8523,0.46030419034957887
